@@ -1,235 +1,331 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <script>(function(s){s.dataset.zone='11740128',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-  <meta name="monetag" content="da0d80a5c ebbd2aa5575234d8507b148">
+    <meta name="monetag" content="da0d80a5c ebbd2aa5575234d8507b148">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Video hub</title>
-    <!-- Google Fonts & FontAwesome untuk ikon -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <title>STREAM 69</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Inter', sans-serif;
-        }
         body {
-            background-color: #0b0f19;
-            color: #f8fafc;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fff5f7;
+            color: #1e293b;
+            overflow-x: hidden;
         }
-        .container {
-            width: 100%;
-            max-width: 480px;
-            background: #111827;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        .perspective-1000 {
+            perspective: 1000px;
         }
-        .video-preview {
-            position: relative;
-            width: 100%;
-            height: 240px;
-            background: #1f2937;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            text-decoration: none;
-            cursor: pointer;
+        .transform-style-3d {
+            transform-style: preserve-3d;
         }
-        .video-preview img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: blur(4px) brightness(0.6);
-            transform: scale(1.05);
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
         }
-        .play-btn-overlay {
-            position: absolute;
-            width: 75px;
-            height: 75px;
-            background: rgba(225, 29, 72, 0.9);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-size: 28px;
-            box-shadow: 0 0 30px rgba(225, 29, 72, 0.7);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            animation: pulse-ring 2s infinite;
+        .rotate-y-180 {
+            transform: rotateY(180deg);
         }
-        @keyframes pulse-ring {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(225, 29, 72, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+        .glass {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(236, 72, 153, 0.2);
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.08);
         }
-        .video-preview:hover .play-btn-overlay {
-            transform: scale(1.1);
-            background: rgb(244, 63, 94);
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(236, 72, 153, 0.15);
         }
-        .video-duration {
-            position: absolute;
-            bottom: 12px;
-            right: 12px;
-            background: rgba(0, 0, 0, 0.75);
-            padding: 4px 8px;
-            font-size: 11px;
-            font-weight: 600;
-            border-radius: 4px;
-            color: #fff;
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
         }
-        .content-body {
-            padding: 20px;
-        }
-        .meta-tags {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        .tag {
-            background: rgba(225, 29, 72, 0.15);
-            color: #fb7185;
-            font-size: 11px;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 20px;
-        }
-        h1 {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: #ffffff;
-            line-height: 1.4;
-        }
-        .video-stats {
-            font-size: 12px;
-            color: #9ca3af;
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            padding-bottom: 12px;
-        }
-        .btn-watch {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
-            color: white;
-            font-weight: 700;
-            font-size: 15px;
-            padding: 15px;
-            border-radius: 12px;
-            text-decoration: none;
-            box-shadow: 0 10px 20px rgba(225, 29, 72, 0.3);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: none;
-            margin-bottom: 10px;
-        }
-        .btn-watch:hover {
-            background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 15px 25px rgba(225, 29, 72, 0.5);
-        }
-        .btn-blog {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.05);
-            color: #94a3b8;
-            font-weight: 600;
-            font-size: 13px;
-            padding: 12px;
-            border-radius: 12px;
-            text-decoration: none;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.2s ease;
-        }
-        .btn-blog:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: #ffffff;
-        }
-        .footer-note {
-            text-align: center;
-            font-size: 11px;
-            color: #6b7280;
-            margin-top: 15px;
-        }
-        .footer-note i {
-            color: #34d399;
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
     </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col justify-between selection:bg-pink-500 selection:text-white">
 
-    <div class="container">
-        <!-- Thumbnail Video (Membuka Smartlink di Tab Baru, Video terbuka otomatis di tab ini lewat script) -->
-        <a href="https://uplcm.com/4/11744117" class="video-preview" target="_blank" onclick="playVideoDirectly(event)">
-            <img src="https://i.ibb.co/XZGT542y/1792948895993.jpg" alt="Video Thumbnail">
-            <div class="play-btn-overlay">
-                <i class="fa-solid fa-play"></i>
-            </div>
-            <div class="video-duration">
-                <i class="fa-solid fa-circle" style="font-size: 8px; color: #ef4444;"></i> 
-            </div>
-        </a>
+    <!-- Top Header -->
+    <header class="w-full py-6 px-4 text-center relative z-20">
+        <div class="inline-block relative">
+            <h1 class="text-6xl sm:text-7xl font-black uppercase tracking-widest text-transparent select-none opacity-20 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" style="-webkit-text-stroke: 2px #ec4899; z-index: 1;">
+                VIP
+            </h1>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-800 relative" style="z-index: 10; text-shadow: 0 4px 20px rgba(236,72,153,0.2);">
+                STREAM <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-rose-500">69</span>
+            </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-pink-600/80 mt-2 font-medium">Pilih video favorit Anda</p>
+    </header>
 
-        <!-- Bagian Informasi Video -->
-        <div class="content-body">
-            <div class="meta-tags">
-                <span class="tag"><i class="fa-solid fa-fire"></i> Hot Trend</span>
-                <span class="tag"><i class="fa-solid fa-shield"></i> HD Quality</span>
-            </div>
+    <!-- Main Container with 3D Flip Card -->
+    <main class="flex-grow flex items-center justify-center px-4 pb-12">
+        <div id="cardContainer" class="w-full max-w-md perspective-1000 transition-transform duration-700">
+            <div id="cardInner" class="relative w-full transform-style-3d duration-700 shadow-2xl rounded-3xl">
 
-            <h1>VID HUB</h1>
-            
-            <div class="video-stats">
-                <span><i class="fa-solid fa-eye"></i> 957k Penonton</span>
-                <span><i class="fa-solid fa-thumbs-up"></i> 98% Suka</span>
-            </div>
+                <!-- FRONT SIDE: Dashboard Gallery -->
+                <div class="backface-hidden glass rounded-3xl p-5 flex flex-col gap-4 shadow-xl">
+                    
+                    <!-- Search Box -->
+                    <div class="relative flex items-center">
+                        <input type="text" id="searchInput" placeholder="Cari video atau artis..." 
+                            class="w-full bg-pink-50/70 border border-pink-200 rounded-2xl py-3 pl-4 pr-24 text-sm text-slate-800 placeholder-pink-300 focus:outline-none focus:border-pink-500 transition-all">
+                        <button id="searchBtn" class="absolute right-1.5 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-md transition-all">
+                            Cari
+                        </button>
+                    </div>
 
-            <!-- Tombol Utama (Membuka Smartlink di Tab Baru, Video terbuka otomatis di tab ini lewat script) -->
-            <a href="https://uplcm.com/4/11744117" class="btn-watch" target="_blank" onclick="playVideoDirectly(event)">
-                <i class="fa-solid fa-play"></i> TONTON VIDEO SEKARANG
-            </a>
+                    <!-- Category Pills -->
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1" id="categoryContainer">
+                        <button class="cat-pill active-cat px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pink-500 text-white shadow-md transition-all shrink-0" data-cat="Semua">Semua</button>
+                        <button class="cat-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pink-100 hover:bg-pink-200 text-pink-800 transition-all shrink-0" data-cat="Viral">Viral</button>
+                        <button class="cat-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pink-100 hover:bg-pink-200 text-pink-800 transition-all shrink-0" data-cat="Janda">Janda</button>
+                        <button class="cat-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pink-100 hover:bg-pink-200 text-pink-800 transition-all shrink-0" data-cat="ABG">ABG</button>
+                        <button class="cat-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-pink-100 hover:bg-pink-200 text-pink-800 transition-all shrink-0" data-cat="Jilbab">Jilbab</button>
+                    </div>
 
-            <!-- Tombol Menuju Website / Blog Anda -->
-            <a href="https://uplcm.com/4/11744117" class="btn-blog" target="_blank">
-                <i class="fa-solid fa-globe"></i> Kunjungi Website
-            </a>
+                    <!-- Video Grid 2x3 -->
+                    <div id="videoGrid" class="grid grid-cols-2 gap-3.5"></div>
 
-            <div class="footer-note">
-                <i class="fa-solid fa-lock"></i> Koneksi aman & terenkripsi.
+                    <!-- Pagination Controls -->
+                    <div id="paginationContainer" class="flex items-center justify-between pt-2 border-t border-pink-100 text-xs"></div>
+                </div>
+
+                <!-- BACK SIDE: Video Player (Style sesuai referensi gambar & In-Page Push Overlay) -->
+                <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl overflow-hidden flex flex-col bg-[#121212] shadow-2xl border border-pink-500/20">
+                    
+                    <!-- Top Bar Player -->
+                    <div class="px-4 py-3 bg-[#1a1a1a] flex items-center justify-between border-b border-white/5">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
+                            <span class="text-[11px] font-bold tracking-wider text-pink-400 uppercase">NOW PLAYING</span>
+                        </div>
+                        <button id="backToGalleryBtn" class="w-7 h-7 rounded-full bg-black/40 hover:bg-black text-white text-xs font-bold flex items-center justify-center border border-white/10 transition-all">
+                            ✕
+                        </button>
+                    </div>
+
+                    <!-- Center Area: Video Container + In-Page Push Overlay -->
+                    <div class="relative w-full flex-grow bg-black flex flex-col items-center justify-center overflow-hidden">
+                        
+                        <!-- Iframe Video Embed -->
+                        <iframe id="mainVideoPlayer" class="w-full h-full border-0" allowfullscreen></iframe>
+
+                        <!-- IN-PAGE PUSH OVERLAY (Menutupi pemutar video, muncul tiap 20 detik setelah 8 detik awal) -->
+                        <div id="inPagePushOverlay" class="absolute inset-0 bg-black/85 backdrop-blur-md z-40 flex flex-col items-center justify-center p-5 text-center hidden transition-all duration-300">
+                            <button id="closePushBtn" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center transition-all">
+                                ✕
+                            </button>
+                            <div class="max-w-xs space-y-3 cursor-pointer" onclick="triggerSmartlink()">
+                                <div class="w-12 h-12 rounded-full bg-pink-500/20 border border-pink-500/40 mx-auto flex items-center justify-center text-pink-400 text-xl font-bold">
+                                    ▶
+                                </div>
+                                <h4 class="text-white font-bold text-sm leading-snug">Lanjutkan Menonton Video Full HD & Unduh File</h4>
+                                <p class="text-slate-400 text-xs">Ketuk tombol di bawah untuk membuka pemutar kualitas tinggi tanpa batas.</p>
+                                <div class="bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-extrabold text-xs py-2.5 px-4 rounded-xl shadow-lg transition-all inline-block">
+                                    ► Watch Full HD / Download
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Bottom Details like Reference Image -->
+                    <div class="p-4 bg-[#161616] border-t border-white/5 flex flex-col gap-2.5">
+                        <div class="flex items-center justify-between">
+                            <span id="playerVideoTitle" class="text-xs font-bold text-white line-clamp-1">Judul Video</span>
+                            <span class="bg-pink-500/10 text-pink-400 border border-pink-500/20 text-[10px] px-2 py-0.5 rounded-md font-semibold">New</span>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-slate-400">
+                            <span>My Videos Official</span>
+                        </div>
+                        <button onclick="triggerSmartlink()" class="w-full mt-1 bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white font-bold py-2.5 rounded-xl text-xs shadow-md transition-all flex items-center justify-center gap-1.5">
+                            <span>▶ Watch Full HD / Download</span>
+                        </button>
+                    </div>
+
+                </div>
+
             </div>
         </div>
-    </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-4 text-center text-xs text-pink-400 border-t border-pink-100 bg-white">
+        &copy; 2026 STREAM 69. All rights reserved.
+    </footer>
 
     <script>
-        function playVideoDirectly(event) {
-            // Biarkan link target="_blank" membuka Smartlink Adsterra secara natural di tab baru
-            // Lalu arahkan halaman ini ke file video MP4 setelah jeda sangat singkat
-            setTimeout(function() {
-                window.location.href = "https://trbnvideo.live/e/DAVw5Vj6";
-            }, 300);
-        }
-    </script>
+        // Smartlink URLs
+        const smartlinks = [
+            "https://www.profitableratecpmnetwork.com/agijdjkf?key=b68403d796344c04660419b144a9cea4",
+            "https://www.profitableratecpmnetwork.com/agijdjkf?key=b68403d796344c04660419b144a9cea4"
+        ];
+        let smartlinkIndex = 0;
 
+        function triggerSmartlink() {
+            let url = smartlinks[smartlinkIndex];
+            smartlinkIndex = (smartlinkIndex + 1) % smartlinks.length;
+            window.open(url, '_blank');
+        }
+
+        // Database Video
+        const videosData = [
+            { id: 1, title: "Sentuhan Hangat di Malam Romantis", video: "https://vidara.to/e/1k4WJrINV8ReR", gambar: "https://i.ibb.co.com/0jLdMkWt/ed088b1a03ac2f3da3f869f27027dd30.jpg", durasi: "5:21", cat: "Viral" },
+            { id: 2, title: "Pesona Menggoda Penuh Gairah", video: "https://vidara.to/e/SWDC9E4zo1fL5", gambar: "https://i.ibb.co.com/9kYsxrQX/1d2424e3f43ad79302e5abc67392a872.jpg", durasi: "8:18", cat: "Janda" },
+            { id: 3, title: "Koleksi Eksklusif Menggoda Iman", video: "https://vidara.to/e/PRnDIu2r6prHU", gambar: "https://i.ibb.co.com/WpnzfJH8/ef605edc948a823472821bbbc1b4f63f.jpg", durasi: "7:58", cat: "Janda" },
+            { id: 4, title: "Senyuman Manis Bikin Penasaran", video: "https://vidara.to/e/Rvj7CuL8Pv44d", gambar: "https://i.ibb.co.com/205pzTmP/ce76ffc979a53553870c452751b2ea01.jpg", durasi: "8:06", cat: "ABG" },
+            { id: 5, title: "Momen Spesial Tanpa Batas", video: "https://vidara.to/e/Wnxgjw3JMLCBu", gambar: "https://i.ibb.co.com/QFrfcMRQ/350e89f71de4ab0cdacda14ce48dda1e.jpg", durasi: "4:47", cat: "Viral" },
+            { id: 6, title: "Kejutan Manis Malam Ini", video: "https://vidara.to/e/rzOw3ryPkpnQM", gambar: "https://i.ibb.co.com/JWZ91bHF/65ed9685d15cac550252daf85b237af1.jpg", durasi: "1:23", cat: "Viral" },
+            { id: 7, title: "Aksi Seru Penuh Kejutan Panas", video: "https://vidara.to/e/kdjI1kE9WPrE1", gambar: "https://i.ibb.co.com/93yfSDdq/e6c30f407f18cf17d7a1283a9edf0a2b.jpg", durasi: "3:20", cat: "Janda" },
+            { id: 8, title: "Gadis Manis Berbakat Spesial", video: "https://vidara.to/e/XyMRT7CMjFRFY", gambar: "https://i.ibb.co.com/Tx2gMm1P/a7f9b8bdfcbf957a2b1bde823605407b.jpg", durasi: "2:28", cat: "ABG" },
+            { id: 9, title: "Pesona Anggun Mempesona", video: "https://vidara.to/e/yhXSO5vUuZcf3", gambar: "https://i.ibb.co.com/BKHfZx9f/a6cd9c3a9bd6cbecb976ede3003300c7.jpg", durasi: "5:52", cat: "Jilbab" },
+            { id: 10, title: "Kecantikan Alami Bikin Terpikat", video: "https://vidara.to/e/QsK8n77V40DRa", gambar: "https://i.ibb.co.com/K3RfKd8/79e23c914cdf103e9021ed9fa2253fe3.jpg", durasi: "9:33", cat: "Jilbab" }
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 6;
+        let currentCategory = "Semua";
+        let searchQuery = "";
+        let pushTimer = null;
+
+        const videoGrid = document.getElementById('videoGrid');
+        const paginationContainer = document.getElementById('paginationContainer');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const cardContainer = document.getElementById('cardContainer');
+        const cardInner = document.getElementById('cardInner');
+        const mainVideoPlayer = document.getElementById('mainVideoPlayer');
+        const playerVideoTitle = document.getElementById('playerVideoTitle');
+        const backToGalleryBtn = document.getElementById('backToGalleryBtn');
+        const inPagePushOverlay = document.getElementById('inPagePushOverlay');
+        const closePushBtn = document.getElementById('closePushBtn');
+
+        // Render Gallery Grid
+        function renderGallery() {
+            let filtered = videosData.filter(item => {
+                let matchCat = currentCategory === "Semua" || item.cat === currentCategory;
+                let matchSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            let totalPages = Math.ceil(filtered.length / itemsPerPage) || 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            let start = (currentPage - 1) * itemsPerPage;
+            let paginatedItems = filtered.slice(start, start + itemsPerPage);
+
+            videoGrid.innerHTML = "";
+            paginatedItems.forEach(item => {
+                let card = document.createElement('div');
+                card.className = "group relative aspect-[3/4] rounded-2xl overflow-hidden glass-card cursor-pointer shadow-lg hover:border-pink-500/50 transition-all duration-300";
+                card.innerHTML = `
+                    <img src="${item.gambar}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-2.5">
+                        <span class="text-[10px] font-mono text-pink-400 font-semibold mb-0.5">${item.durasi}</span>
+                        <h3 class="text-xs font-bold text-white line-clamp-2 leading-snug">${item.title}</h3>
+                    </div>
+                `;
+                card.addEventListener('click', () => {
+                    triggerSmartlink();
+                    openPlayer(item);
+                });
+                videoGrid.appendChild(card);
+            });
+
+            paginationContainer.innerHTML = `
+                <button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled class="text-pink-300 cursor-not-allowed px-2 py-1"' : 'class="text-pink-600 hover:text-pink-800 px-2 py-1 font-semibold"'}>Prev</button>
+                <span class="text-pink-700 font-medium">Hal ${currentPage} dari ${totalPages}</span>
+                <button onclick="changePage(${currentPage + 1})" ${currentPage >= totalPages ? 'disabled class="text-pink-300 cursor-not-allowed px-2 py-1"' : 'class="text-pink-600 hover:text-pink-800 px-2 py-1 font-semibold"'}>Next</button>
+            `;
+        }
+
+        function changePage(page) {
+            let filtered = videosData.filter(item => {
+                let matchCat = currentCategory === "Semua" || item.cat === currentCategory;
+                let matchSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchSearch;
+            });
+            let totalPages = Math.ceil(filtered.length / itemsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                renderGallery();
+            }
+        }
+
+        // Category Filter
+        document.querySelectorAll('.cat-pill').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.cat-pill').forEach(b => {
+                    b.classList.remove('bg-pink-500', 'text-white', 'shadow-md');
+                    b.classList.add('bg-pink-100', 'text-pink-800');
+                });
+                e.target.classList.remove('bg-pink-100', 'text-pink-800');
+                e.target.classList.add('bg-pink-500', 'text-white', 'shadow-md');
+                currentCategory = e.target.getAttribute('data-cat');
+                currentPage = 1;
+                renderGallery();
+            });
+        });
+
+        // Search Handlers
+        searchBtn.addEventListener('click', () => {
+            searchQuery = searchInput.value.trim();
+            currentPage = 1;
+            renderGallery();
+        });
+        searchInput.addEventListener('keyup', (e) => {
+            searchQuery = searchInput.value.trim();
+            currentPage = 1;
+            renderGallery();
+        });
+
+        // Open Player & Flip 180 deg + Start Push Timer (8s initial, then every 20s)
+        function openPlayer(item) {
+            cardInner.classList.add('rotate-y-180');
+            mainVideoPlayer.src = item.video;
+            playerVideoTitle.textContent = item.title;
+            inPagePushOverlay.classList.add('hidden');
+
+            // Clear previous interval if any
+            if (pushTimer) clearInterval(pushTimer);
+
+            // Muncul pertama kali setelah 8 detik
+            setTimeout(() => {
+                if (cardInner.classList.contains('rotate-y-180')) {
+                    inPagePushOverlay.classList.remove('hidden');
+                }
+            }, 8000);
+
+            // Lalu berulang muncul setiap 20 detik
+            pushTimer = setInterval(() => {
+                if (cardInner.classList.contains('rotate-y-180')) {
+                    inPagePushOverlay.classList.remove('hidden');
+                }
+            }, 20000);
+        }
+
+        // Close In-Page Push Overlay via (x) button + trigger smartlink
+        closePushBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            triggerSmartlink();
+            inPagePushOverlay.classList.add('hidden');
+        });
+
+        // Close Player & Flip Back
+        backToGalleryBtn.addEventListener('click', () => {
+            cardInner.classList.remove('rotate-y-180');
+            mainVideoPlayer.src = "";
+            inPagePushOverlay.classList.add('hidden');
+            if (pushTimer) clearInterval(pushTimer);
+        });
+
+        renderGallery();
+    </script>
 </body>
 </html>
