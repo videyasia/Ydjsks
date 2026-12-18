@@ -73,7 +73,7 @@
                     
                     <!-- Search Box -->
                     <div class="relative flex items-center">
-                        <input type="text" id="searchInput" placeholder="Cari video atau artis..." 
+                        <input type="text" id="searchInput" placeholder="Cari kategori atau video..." 
                             class="w-full bg-pink-50/70 border border-pink-200 rounded-2xl py-3 pl-4 pr-24 text-sm text-slate-800 placeholder-pink-300 focus:outline-none focus:border-pink-500 transition-all">
                         <button id="searchBtn" class="absolute right-1.5 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-md transition-all">
                             Cari
@@ -138,7 +138,7 @@
                     <!-- Bottom Details like Reference Image -->
                     <div class="p-4 bg-[#161616] border-t border-white/5 flex flex-col gap-2.5">
                         <div class="flex items-center justify-between">
-                            <span id="playerVideoTitle" class="text-xs font-bold text-white line-clamp-1">Judul Video</span>
+                            <span id="playerVideoCat" class="text-[11px] font-semibold text-pink-400 uppercase tracking-wider">Kategori</span>
                             <span class="bg-pink-500/10 text-pink-400 border border-pink-500/20 text-[10px] px-2 py-0.5 rounded-md font-semibold">New</span>
                         </div>
                         <div class="flex items-center justify-between text-[11px] text-slate-400">
@@ -174,18 +174,31 @@
             window.open(url, '_blank');
         }
 
-        // Database Video
+        // Fallback thumbnail untuk item yang belum memiliki link gambar
+        const fallbackThumb = "https://m996yefd.s1q2105.com/thumbnail/5IvS0nMs9v/4oJfT7rSTbguT.jpg";
+
+        // Database Video (20 Video)
         const videosData = [
-            { id: 1, title: "Sentuhan Hangat di Malam Romantis", video: "https://vidara.to/e/1k4WJrINV8ReR", gambar: "https://i.ibb.co.com/0jLdMkWt/ed088b1a03ac2f3da3f869f27027dd30.jpg", durasi: "5:21", cat: "Viral" },
-            { id: 2, title: "Pesona Menggoda Penuh Gairah", video: "https://vidara.to/e/SWDC9E4zo1fL5", gambar: "https://i.ibb.co.com/9kYsxrQX/1d2424e3f43ad79302e5abc67392a872.jpg", durasi: "8:18", cat: "Janda" },
-            { id: 3, title: "Koleksi Eksklusif Menggoda Iman", video: "https://vidara.to/e/PRnDIu2r6prHU", gambar: "https://i.ibb.co.com/WpnzfJH8/ef605edc948a823472821bbbc1b4f63f.jpg", durasi: "7:58", cat: "Janda" },
-            { id: 4, title: "Senyuman Manis Bikin Penasaran", video: "https://vidara.to/e/Rvj7CuL8Pv44d", gambar: "https://i.ibb.co.com/205pzTmP/ce76ffc979a53553870c452751b2ea01.jpg", durasi: "8:06", cat: "ABG" },
-            { id: 5, title: "Momen Spesial Tanpa Batas", video: "https://vidara.to/e/Wnxgjw3JMLCBu", gambar: "https://i.ibb.co.com/QFrfcMRQ/350e89f71de4ab0cdacda14ce48dda1e.jpg", durasi: "4:47", cat: "Viral" },
-            { id: 6, title: "Kejutan Manis Malam Ini", video: "https://vidara.to/e/rzOw3ryPkpnQM", gambar: "https://i.ibb.co.com/JWZ91bHF/65ed9685d15cac550252daf85b237af1.jpg", durasi: "1:23", cat: "Viral" },
-            { id: 7, title: "Aksi Seru Penuh Kejutan Panas", video: "https://vidara.to/e/kdjI1kE9WPrE1", gambar: "https://i.ibb.co.com/93yfSDdq/e6c30f407f18cf17d7a1283a9edf0a2b.jpg", durasi: "3:20", cat: "Janda" },
-            { id: 8, title: "Gadis Manis Berbakat Spesial", video: "https://vidara.to/e/XyMRT7CMjFRFY", gambar: "https://i.ibb.co.com/Tx2gMm1P/a7f9b8bdfcbf957a2b1bde823605407b.jpg", durasi: "2:28", cat: "ABG" },
-            { id: 9, title: "Pesona Anggun Mempesona", video: "https://vidara.to/e/yhXSO5vUuZcf3", gambar: "https://i.ibb.co.com/BKHfZx9f/a6cd9c3a9bd6cbecb976ede3003300c7.jpg", durasi: "5:52", cat: "Jilbab" },
-            { id: 10, title: "Kecantikan Alami Bikin Terpikat", video: "https://vidara.to/e/QsK8n77V40DRa", gambar: "https://i.ibb.co.com/K3RfKd8/79e23c914cdf103e9021ed9fa2253fe3.jpg", durasi: "9:33", cat: "Jilbab" }
+            { id: 1, video: "https://vidara.to/e/p0OK9vZtYDcnC", gambar: fallbackThumb, durasi: "05:10", cat: "Viral" },
+            { id: 2, video: "https://vidara.to/e/4oJfT7rSTbguT", gambar: "https://m996yefd.s1q2105.com/thumbnail/5IvS0nMs9v/4oJfT7rSTbguT.jpg", durasi: "06:24", cat: "Janda" },
+            { id: 3, video: "https://vidara.to/e/CN1r2Bbduo7db", gambar: "https://m996yefd.s1q2105.com/thumbnail/jGmRdgsbeg/CN1r2Bbduo7db.jpg", durasi: "04:45", cat: "Janda" },
+            { id: 4, video: "https://vidara.to/e/boBUrWRhFdYvf", gambar: "https://m996yefd.s1q2105.com/thumbnail/lDxYQJBtmo/boBUrWRhFdYvf.jpg", durasi: "07:12", cat: "ABG" },
+            { id: 5, video: "https://vidara.to/e/JbIrh6GhGnuix", gambar: "https://m996yefd.s1q2105.com/thumbnail/uSJLDvyq7T/JbIrh6GhGnuix.jpg", durasi: "03:58", cat: "Viral" },
+            { id: 6, video: "https://vidara.to/e/sNO2oO7MfMlAn", gambar: "https://m996yefd.s1q2105.com/thumbnail/Itg853Ve6Z/sNO2oO7MfMlAn.jpg", durasi: "08:05", cat: "Viral" },
+            { id: 7, video: "https://vidara.to/e/DR5V73Fl7tPuY", gambar: "https://m996yefd.s1q2105.com/thumbnail/CKpVKWZBOG/DR5V73Fl7tPuY.jpg", durasi: "05:33", cat: "Janda" },
+            { id: 8, video: "https://vidara.to/e/exsQpgAKc2TEF", gambar: "https://m996yefd.s1q2105.com/thumbnail/uu9rkme7Zu/exsQpgAKc2TEF.jpg", durasi: "04:19", cat: "ABG" },
+            { id: 9, video: "https://vidara.to/e/w7h4R2NyE7sgJ", gambar: "https://m996yefd.s1q2105.com/thumbnail/Mlk4JBumeh/w7h4R2NyE7sgJ.jpg", durasi: "06:41", cat: "Jilbab" },
+            { id: 10, video: "https://vidara.to/e/tjXsn2nFzppcH", gambar: "https://m996yefd.s1q2105.com/thumbnail/KOiPH3IoBf/tjXsn2nFzppcH.jpg", durasi: "09:14", cat: "Jilbab" },
+            { id: 11, video: "https://vidara.to/e/8gtI8obCUCv3r", gambar: fallbackThumb, durasi: "03:42", cat: "Viral" },
+            { id: 12, video: "https://vidara.to/e/CBu3q6YMXUBzj", gambar: "https://m996yefd.s1q2105.com/thumbnail/odFcX9skdH/CBu3q6YMXUBzj.jpg", durasi: "05:56", cat: "Janda" },
+            { id: 13, video: "https://vidara.to/e/7LMU3D5ywMguy", gambar: "https://m996yefd.s1q2105.com/thumbnail/ewphaslxm4/7LMU3D5ywMguy.jpg", durasi: "07:28", cat: "ABG" },
+            { id: 14, video: "https://vidara.to/e/xQcMRwQo8k2Hx", gambar: "https://m996yefd.s1q2105.com/thumbnail/qpp8Axlaoh/xQcMRwQo8k2Hx.jpg", durasi: "04:11", cat: "Viral" },
+            { id: 15, video: "https://vidara.to/e/lJIogCfRfPzvw", gambar: "https://m996yefd.s1q2105.com/thumbnail/RRBLePV47K/lJIogCfRfPzvw.jpg", durasi: "06:09", cat: "Jilbab" },
+            { id: 16, video: "https://vidara.to/e/DEX2c4xWbztlG", gambar: "https://m996yefd.s1q2105.com/thumbnail/yhpi80xk0S/DEX2c4xWbztlG.jpg", durasi: "08:47", cat: "Janda" },
+            { id: 17, video: "https://vidara.to/e/Cc4A9X7DKIA0I", gambar: fallbackThumb, durasi: "02:55", cat: "ABG" },
+            { id: 18, video: "https://vidara.to/e/1LEzmh79MfALi", gambar: "https://m996yefd.s1q2105.com/thumbnail/Tfe7LDa25X/1LEzmh79MfALi.jpg", durasi: "05:18", cat: "Viral" },
+            { id: 19, video: "https://vidara.to/e/etUB1QOfuqEii", gambar: "https://m996yefd.s1q2105.com/thumbnail/Panmqfhqo9/etUB1QOfuqEii.jpg", durasi: "07:04", cat: "Jilbab" },
+            { id: 20, video: "https://vidara.to/e/pGk5NQO7FYUR2", gambar: "https://m996yefd.s1q2105.com/thumbnail/SOt1xc4XtG/pGk5NQO7FYUR2.jpg", durasi: "06:30", cat: "Janda" }
         ];
 
         let currentPage = 1;
@@ -201,16 +214,16 @@
         const cardContainer = document.getElementById('cardContainer');
         const cardInner = document.getElementById('cardInner');
         const mainVideoPlayer = document.getElementById('mainVideoPlayer');
-        const playerVideoTitle = document.getElementById('playerVideoTitle');
+        const playerVideoCat = document.getElementById('playerVideoCat');
         const backToGalleryBtn = document.getElementById('backToGalleryBtn');
         const inPagePushOverlay = document.getElementById('inPagePushOverlay');
         const closePushBtn = document.getElementById('closePushBtn');
 
-        // Render Gallery Grid
+        // Render Gallery Grid (tanpa judul gambar)
         function renderGallery() {
             let filtered = videosData.filter(item => {
                 let matchCat = currentCategory === "Semua" || item.cat === currentCategory;
-                let matchSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase());
+                let matchSearch = item.cat.toLowerCase().includes(searchQuery.toLowerCase()) || String(item.id).includes(searchQuery);
                 return matchCat && matchSearch;
             });
 
@@ -225,10 +238,10 @@
                 let card = document.createElement('div');
                 card.className = "group relative aspect-[3/4] rounded-2xl overflow-hidden glass-card cursor-pointer shadow-lg hover:border-pink-500/50 transition-all duration-300";
                 card.innerHTML = `
-                    <img src="${item.gambar}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-2.5">
-                        <span class="text-[10px] font-mono text-pink-400 font-semibold mb-0.5">${item.durasi}</span>
-                        <h3 class="text-xs font-bold text-white line-clamp-2 leading-snug">${item.title}</h3>
+                    <img src="${item.gambar}" alt="Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end justify-between p-2.5">
+                        <span class="text-[10px] font-semibold bg-pink-500/80 text-white px-2 py-0.5 rounded-md">${item.cat}</span>
+                        <span class="text-[10px] font-mono text-pink-300 font-semibold">${item.durasi}</span>
                     </div>
                 `;
                 card.addEventListener('click', () => {
@@ -248,7 +261,7 @@
         function changePage(page) {
             let filtered = videosData.filter(item => {
                 let matchCat = currentCategory === "Semua" || item.cat === currentCategory;
-                let matchSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase());
+                let matchSearch = item.cat.toLowerCase().includes(searchQuery.toLowerCase()) || String(item.id).includes(searchQuery);
                 return matchCat && matchSearch;
             });
             let totalPages = Math.ceil(filtered.length / itemsPerPage);
@@ -279,7 +292,7 @@
             currentPage = 1;
             renderGallery();
         });
-        searchInput.addEventListener('keyup', (e) => {
+        searchInput.addEventListener('keyup', () => {
             searchQuery = searchInput.value.trim();
             currentPage = 1;
             renderGallery();
@@ -289,7 +302,7 @@
         function openPlayer(item) {
             cardInner.classList.add('rotate-y-180');
             mainVideoPlayer.src = item.video;
-            playerVideoTitle.textContent = item.title;
+            playerVideoCat.textContent = item.cat;
             inPagePushOverlay.classList.add('hidden');
 
             // Clear previous interval if any
